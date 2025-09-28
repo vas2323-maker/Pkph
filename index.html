@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prank Caméra</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    #overlay {
+      z-index: 5;
+    }
+    h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+    }
+    p {
+      font-size: 1.5em;
+      margin-bottom: 10px;
+    }
+    #countdown {
+      font-size: 3em;
+      font-weight: bold;
+    }
+    #flash {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: white;
+      display: none;
+      z-index: 10;
+    }
+    #gif {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+      display: none;
+    }
+    #enableAudio {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      display: none;
+      z-index: 20;
+    }
+  </style>
+</head>
+<body>
+  <div id="overlay">
+    <h1>Démarrage de la caméra...</h1>
+    <p>Une photo va être prise dans...</p>
+    <div id="countdown">5</div>
+  </div>
+
+  <div id="flash"></div>
+
+  <img id="gif" src="https://media2.giphy.com/media/v1.Y2lkPTZjMDliOTUyOTN6MHdrdTJiaHV0OG1jZjIxbjV3Nm8zZHdsaDg5aDZnMGYxeXNjYyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/yLBLhv2x58eEE/giphy.gif" alt="GIF Prank">
+
+  <audio id="sound" src="https://files.catbox.moe/0khah2.mov" preload="auto"></audio>
+
+  <button id="enableAudio">Activer le son</button>
+
+  <script>
+    let countdown = 5;
+    const countdownEl = document.getElementById("countdown");
+    const overlay = document.getElementById("overlay");
+    const flash = document.getElementById("flash");
+    const gif = document.getElementById("gif");
+    const sound = document.getElementById("sound");
+    const enableBtn = document.getElementById("enableAudio");
+
+    const timer = setInterval(() => {
+      countdown--;
+      if (countdown > 0) {
+        countdownEl.textContent = countdown;
+      } else {
+        clearInterval(timer);
+        lancerPrank();
+      }
+    }, 1000);
+
+    function lancerPrank() {
+      flash.style.display = "block";
+      setTimeout(() => {
+        flash.style.display = "none";
+        overlay.style.display = "none";
+        gif.style.display = "block";
+        const playPromise = sound.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => {
+            enableBtn.style.display = "inline-block";
+          });
+        }
+      }, 300);
+    }
+
+    enableBtn.addEventListener("click", () => {
+      sound.play().catch(() => {});
+      enableBtn.style.display = "none";
+    });
+  </script>
+</body>
+</html>
